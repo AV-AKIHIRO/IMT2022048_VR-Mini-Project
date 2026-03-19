@@ -1,0 +1,6 @@
+class_idx,category_id,category_name,train_pos_rate,val_pos_rate,test_pos_rate
+0,1,short sleeve top,0.44214162,0.46774194,0.448
+1,8,trousers,0.3834197,0.43548387,0.424
+2,2,long sleeve top,0.253886,0.20967741,0.272
+3,7,shorts,0.1865285,0.18548387,0.176
+4,12,vest dress,0.15716752,0.13709678,0.168

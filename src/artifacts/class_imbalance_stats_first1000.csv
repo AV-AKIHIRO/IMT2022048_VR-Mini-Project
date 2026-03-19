@@ -1,0 +1,6 @@
+class_idx,category_id,category_name,pos_images,neg_images,pos_weight,pos_rate
+0,1,short sleeve top,370,458,1.2378378,0.4468599
+1,8,trousers,329,499,1.5167173,0.397343
+2,2,long sleeve top,207,621,3.0,0.25
+3,7,shorts,153,675,4.4117646,0.18478261
+4,12,vest dress,129,699,5.418605,0.1557971

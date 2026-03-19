@@ -1,0 +1,17 @@
+{
+  "ids": [
+    1,
+    8,
+    2,
+    7,
+    12
+  ],
+  "names": [
+    "short sleeve top",
+    "trousers",
+    "long sleeve top",
+    "shorts",
+    "vest dress"
+  ],
+  "max_annos_processed": 1000
+}
