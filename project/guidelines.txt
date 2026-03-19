@@ -1,0 +1,83 @@
+You are an expert computer-vision engineer and Kaggle/Colab specialist. I am working on the exact Visual Recognition Mini Project PART 1 titled "Multi-Object Apparel Detection and Instance Segmentation" whose complete specification is provided below. 
+
+My data folder structure looks roughly like this (from the screenshot I will describe/attach):
+- A top-level folder containing:
+  - "image" folder with files like 000001.jpg, 000002.jpg … (six-digit numbered images)
+  - "annotation" folder with matching 000001.json, 000002.json … files
+Each JSON follows the exact schema described in section 3 of the document (source, pair_id, items list with category_id, bounding_box, segmentation polygons, style, scale, occlusion, etc.).
+
+Task: Give me a COMPLETE, STEP-BY-STEP ROADMAP and IMPLEMENTATION GUIDELINE that covers every single requirement of the project so I can finish it correctly and score full marks.
+
+Structure your entire answer exactly like this:
+
+PHASE 0: Dataset Exploration & Top-5 Category Selection
+- Exact code to run first (count frequencies across all JSONs)
+- How to identify and save the top 5 categories (list their names + ids)
+- Before/After state of data
+
+PHASE 1: Data Preprocessing & Custom Dataset Creation
+- Full parsing logic for every JSON field we actually need
+- Creation of label mapping (category_id → name and vice-versa)
+- Handling multi-label for classification + COCO-style or YOLO-style annotations for detection/segmentation
+- Class imbalance handling strategy (recommended technique + code)
+- Train/val/test split code (recommended ratios + stratification)
+- Final folder structure and files you will end up with after this phase
+
+PHASE 2: Multi-Label Classification Task (Section 3.1 + 4.1)
+- Which backbone I should choose (ResNet-50 / EfficientNet-B0/B2 / MobileNetV3) and why
+- Exact model code + sigmoid + BCEWithLogitsLoss
+- DataLoader with transforms
+- Training loop: from-scratch + transfer-learning versions
+- Evaluation code (per-class P/R/F1, macro/micro F1, per-class ROC-AUC)
+
+PHASE 3: Detection + Instance Segmentation Task (Section 3.2 + 4.2)
+For EACH of the THREE required architectures (you MUST cover all):
+   3.1 YOLO (use ultralytics YOLOv8-seg or equivalent that matches the described heads)
+   3.2 Mask R-CNN (torchvision or Detectron2)
+   3.3 U-Net (with post-processing for instance separation as described)
+For every architecture:
+   - Recommended implementation library + minimal code template
+   - Dataset class / annotation conversion needed
+   - Training: from-scratch + transfer-learning versions (what to freeze)
+   - Post-processing steps (especially for U-Net)
+   - Full evaluation code (mAP[0.5:0.95], per-class mIoU, Dice, ROC-AUC/F1 where required)
+
+PHASE 4: Unified Training & Evaluation Pipeline
+- How to use the SAME train/val/test split for all models
+- Hyperparameter recommendations that fit in Colab/Kaggle (batch size, epochs, LR, etc.)
+- Best model selection logic for HF upload
+
+PHASE 5: Deliverables Preparation
+- Exact folder structure and files I must submit (data loader, training notebooks, results table, report sections)
+- Step-by-step guide to upload best models to a public Hugging Face repo with proper inference script compatibility
+- Sample inference function that returns the exact output format the hidden test script expects
+- Final report template (what to write in each section)
+
+For EVERY phase above, explicitly state:
+- What the data/model state looks like BEFORE the phase
+- What changes/updates happen to the data or model files DURING the phase
+- What the state looks like AFTER the phase
+- Potential pitfalls & exact fixes (e.g., polygon to mask conversion, category filtering, memory issues on Colab, etc.)
+- Recommended Colab/Kaggle settings (runtime type, GPU, packages to install)
+
+Constraints you MUST respect in all advice:
+- Only models from the syllabus (ResNet-50, EfficientNet-B0/B2, MobileNetV3, YOLO, Mask R-CNN, U-Net)
+- < 7B parameters total
+- Everything runnable on free Colab/Kaggle
+- Evaluation ONLY on the top-5 categories
+- Both from-scratch and transfer-learning for every model
+
+Provide ready-to-run code snippets (with comments) for the most critical parts: JSON parser, custom Dataset classes, training loops, evaluation functions, and HF upload code.
+
+At the end, give me a realistic 7–10 day implementation plan with daily milestones.
+
+Here is the full project PDF content:
+[PASTE THE ENTIRE TEXT FROM THE <DOCUMENT> HERE — all 6 pages]
+
+Now start your response with "PHASE 0: Dataset Exploration & Top-5 Category Selection" and continue exactly in the structure I specified. Do not add extra fluff.
+
+
+
+
+
+If you cannot fit the entire content of your reply in one response, then break it into parts and then telll me the other parts when I ask you for them
